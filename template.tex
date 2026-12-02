@@ -1,0 +1,626 @@
+% $Id: template.tex 11 2007-04-03 22:25:53Z jpeltier $
+
+\documentclass{vgtc}
+\makeatletter
+\renewcommand{\abstractname}{}
+\makeatother                        % final (conference style)
+%\documentclass[review]{vgtc}                 % review
+%\documentclass[widereview]{vgtc}             % wide-spaced review
+%\documentclass[preprint]{vgtc}               % preprint
+%\documentclass[electronic]{vgtc}             % electronic version
+
+%% Uncomment one of the lines above depending on where your paper is
+%% in the conference process. ``review'' and ``widereview'' are for review
+%% submission, ``preprint'' is for pre-publication, and the final version
+%% doesn't use a specific qualifier. Further, ``electronic'' includes
+%% hyperreferences for more convenient online viewing.
+
+%% Please use one of the ``review'' options in combination with the
+%% assigned online id (see below) ONLY if your paper uses a double blind
+%% review process. Some conferences, like IEEE Vis and InfoVis, have NOT
+%% in the past.
+
+%% Figures should be in CMYK or Grey scale format, otherwise, colour 
+%% shifting may occur during the printing process.
+
+%% These few lines make a distinction between latex and pdflatex calls and they
+%% bring in essential packages for graphics and font handling.
+%% Note that due to the \DeclareGraphicsExtensions{} call it is no longer necessary
+%% to provide the the path and extension of a graphics file:
+%% \includegraphics{diamondrule} is completely sufficient.
+%%
+\ifpdf%                                % if we use pdflatex
+  \pdfoutput=1\relax                   % create PDFs from pdfLaTeX
+  \pdfcompresslevel=9                  % PDF Compression
+  \pdfoptionpdfminorversion=7          % create PDF 1.7
+  \ExecuteOptions{pdftex}
+  \usepackage{graphicx}                % allow us to embed graphics files
+  \DeclareGraphicsExtensions{.pdf,.png,.jpg,.jpeg} % for pdflatex we expect .pdf, .png, or .jpg files
+\else%                                 % else we use pure latex
+  \ExecuteOptions{dvips}
+  \usepackage{graphicx}                % allow us to embed graphics files
+  \DeclareGraphicsExtensions{.eps}     % for pure latex we expect eps files
+\fi%
+
+%% it is recomended to use ``\autoref{sec:bla}'' instead of ``Fig.~\ref{sec:bla}''
+\graphicspath{{figures/}{pictures/}{images/}{./}} % where to search for the images
+
+\usepackage{microtype}                 % use micro-typography (slightly more compact, better to read)
+\PassOptionsToPackage{warn}{textcomp}  % to address font issues with \textrightarrow
+\usepackage{textcomp}                  % use better special symbols
+\usepackage{mathptmx}                  % use matching math font
+\usepackage{times}                     % we use Times as the main font
+\renewcommand*\ttdefault{txtt}         % a nicer typewriter font
+% \newcommand{\ta}[1]{\textcolor{red}{#1}}
+\usepackage{cite}                      % needed to automatically sort the references
+\usepackage{tabu}                      % only used for the table example
+\usepackage{booktabs}                  % only used for the table example
+\usepackage{multirow}  
+% Additional table packages
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{balance}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{makecell}
+\usepackage{threeparttablex} 
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{adjustbox}
+\usepackage{float}
+\usepackage{empheq}   % Add in preamble
+\usepackage{etoolbox}
+\setlength{\textfloatsep}{6pt plus 1pt minus 1pt}
+\setlength{\dblfloatsep}{6pt plus 1pt minus 1pt}
+\setlength{\dbltextfloatsep}{6pt plus 1pt minus 1pt}
+
+% for notes in table*
+
+% IEEE two-column text width = \textwidth (approx 3.5in per column)
+% Full page width (both columns) = \linewidth inside table*
+% for multi-row cells in tables
+%% We encourage the use of mathptmx for consistent usage of times font
+%% throughout the proceedings. However, if you encounter conflicts
+%% with other math-related packages, you may want to disable it.
+
+\newcommand\ta[1] {\textcolor{brown}{#1}}
+\usepackage{enumitem}
+\usepackage{setspace}
+
+%% If you are submitting a paper to a conference for review with a double
+%% blind reviewing process, please replace the value ``0'' below with your
+%% OnlineID. Otherwise, you may safely leave it at ``0''.
+\onlineid{0}
+
+%% declare the category of your paper, only shown in review mode
+\vgtccategory{Research}
+
+%% allow for this line if you want the electronic option to work properly
+\vgtcinsertpkg
+
+%% In preprint mode you may define your own headline.
+%\preprinttext{To appear in an IEEE VGTC sponsored conference.}
+
+%% Paper title.
+\title{Region-Based Analysis of Oversampling Techniques for Imbalanced Intrusion Detection Datasets}
+
+%% This is how authors are specified in the conference style
+
+%% Author and Affiliation (single author).
+%%\author{Roy G. Biv\thanks{e-mail: roy.g.biv@aol.com}}
+%%\affiliation{\scriptsize Allied Widgets Research}
+
+%% Author and Affiliation (multiple authors with single affiliations).
+%%\author{Roy G. Biv\thanks{e-mail: roy.g.biv@aol.com} %
+%%\and Ed Grimley\thanks{e-mail:ed.grimley@aol.com} %
+%%\and Martha Stewart\thanks{e-mail:martha.stewart@marthastewart.com}}
+%%\affiliation{\scriptsize Martha Stewart Enterprises \\ Microsoft Research}
+
+%% Author and Affiliation (multiple authors with multiple affiliations)
+
+\author{Janapati Hari Aditya\thanks{e-mail: jhariaditya@gmail.com} \and
+Navadeep Kumar Reddy\thanks{e-mail: navadeepv2005@gmail.com} \and
+Sai Vinay Shyam\thanks{e-mail: saivinaypeddi04@gmail.com} \and
+Bidyapati Thiyam\thanks{e-mail: bidyathiyam@gmail.com}}
+\affiliation{\scriptsize Dept. of CSE, Amrita Vishwa Vidyapeetham, Amaravati, India}
+%% A teaser figure can be included as follows
+%\teaser{
+%  \includegraphics[width=1.5in]{sample.eps}
+%  \caption{Lookit! Lookit!}
+%}
+
+%% Abstract section.
+
+\abstract{%
+\vspace{-14pt}
+\textbf{\textit{Abstract}---Class imbalances in network intrusion detection datasets lead to misclassification of the attacks that belong to the minority class, which leads to dangerous false negatives when used in practice. Current oversampling techniques solve class imbalances problem at the dataset level ignoring structural diversity of the minority samples. In this paper, an empirical investigation based on the division of minority samples into the following regions is proposed: Safe, Danger, and Noise via the K-nearest neighbors algorithm. Three datasets namely UNSW\_NB15, CIC-IDS2017 and WUSTL-IIoT2021 were used to examine the oversampling techniques (ADASYN, SMOTE, SMOTE-TOMEK, Borderline-SMOTE). It is revealed that misclassifications are concentrated in Danger and Noise regions. All oversampling techniques reduce Danger region errors; the maximum reduction achieved by SMOTE-ENN technique on the UNSW-NB15 dataset is reduced from 17.09\% to 0.49\%.}
+
+\textbf{\textit{Index Terms}---Class-Imbalance,SMOTE, ADASYN,
+Region-Based Analysis, Safe-Danger-Noise Regions.}%
+}
+
+
+ % end of abstract
+
+%% Copyright space is enabled by default as required by guidelines.
+%% It is disabled by the 'review' option or via the following command:
+\nocopyrightspace
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%% START OF THE PAPER %%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%% The ``\maketitle'' command must be the first command after the
+%% ``\begin{document}'' command. It prepares and prints the title block.
+
+\firstsection{Introduction}
+
+\maketitle
+
+% ----------------------------------------------------------------------
+% Introduction starts here:
+
+As networked systems and Internet-based services evolve at an unprecedented pace, cybersecurity of digital infrastructures is becoming an acute problem, calling for protection against cyber attacks. Intrusion Detection Systems (IDS) have emerged as popular solutions aimed at analysis of network traffic and detection of attacks \cite{eid2024comparative,7307098}. Recently, machine learning-based approaches became popular in the field of IDS, being applied for automatic detection of different attacks on the basis of huge amounts of network data. Unfortunately, intrusion detection datasets suffer from serious class imbalance problems, having much more normal data samples compared to attack cases \cite{eid2024comparative,santos2023unifying}. \par 
+Class imbalance creates problems in learning effectively by machine learning models; this problem leads to predicting mostly the majority class while ignoring the minority one. In order to address this issue, techniques of oversampling which pay attention to the minority class are applied. The application of such techniques is widespread, however, the effectiveness of these techniques is assessed in terms of some overall statistics such as accuracy or F1 score without considering differences between minority samples. \par
+
+Firstly, the minority samples may reside in various structural regions, which are divided into Safe, Danger and Noise regions \cite{napierala2016types}. Samples in Safe regions are well-isolated and easy to classify; samples located close to the decision boundary belong to the Danger region and are the most vulnerable to misclassifications. Samples in Noise regions are deeply mixed with the majority class and are not responsive to corrections by resampling. To the best of our knowledge, none of the previous studies have used this structural categorization to examine the performance of oversampling methods on the benchmark IDS datasets.\par
+
+This paper provide an empirical study of oversampling methods based on the structure of benchmark-unbalanced IDS datasets. The minority samples in benchmark datasets are categorized to Safe, Danger and Noise regions with a K-nearest neighbor technique. Five oversampling methods are examined via three machine learning classifiers on three benchmark IDS datasets: CIC-IDS2017 \cite{sharafaldin2018toward}, UNSW-NB15 \cite{moustafa2015unsw} and WUSTL-IIoT-2021 \cite{yftq-n229-21}.\par
+Summary of contributions of this paper are:  \par
+1. An empirical framework that categorizes the minority IDS samples into Safe, Danger and Noise regions with a KNN algorithm and evaluates the oversampling efficiency by region-specific error rates, the first analysis of its kind on benchmark IDS datasets.\par
+2. A comparative study of five oversampling methods on three benchmark IDS datasets and three classifiers by region-specific metrics that demonstrates different effectiveness of methods that cannot be captured by aggregative measures.\par 
+3. An empirical demonstration that oversampling significantly reduces Danger-region errors — with SMOTE-ENN resulting in the biggest reduction from 17.09\% to 0.49\% for UNSW-NB15 — and that Noise-region errors depend on the specific dataset, encouraging the future development of noise-aware resampling methods for highly overlapping IDS datasets. \par 
+
+Organization of the remaining sections of this paper is as follows. Section 2 discusses the relevant literature. Section 3 outlines the methodology used. Section 4 shows the experiment results and discussion. Section 5 summarizes the paper.
+
+
+% ----------------------------------------------------------------------
+\section{Related Work}
+
+Machine learning has emerged as the predominant approach for detecting intrusions in network traffic, primarily due to the escalating volume and sophistication of cyberattacks \cite{7307098}. Datasets such as CIC-IDS2017, UNSW-NB15, and WUSTL-IIOT-2021 are widely utilized for benchmarking these detection models.
+
+A persistent challenge in this domain is class imbalance. Benign traffic almost invariably outnumbers attack traffic by a substantial margin, leading models trained on such data to favor the majority class, thereby diminishing their ability to accurately identify actual intrusions. A common mitigation strategy involves rebalancing the training data prior to classifier input \cite{koziarski2021csmoute, vo2021noise}.
+
+Synthetic Minority Oversampling Technique (SMOTE) is the most widely adopted method for addressing this issue. It generates novel minority-class samples in feature space rather than merely duplicating existing ones \cite{chawla2002smote}. Subsequent methods have built upon this concept in various ways: Borderline-SMOTE focuses on generating samples near the decision boundary \cite{chen2023new}, while Adaptive Synthetic Sampling (ADASYN) assigns greater weight to minority samples that are more challenging to classify \cite{he2008adasyn}.
+
+SMOTE-Tomek and SMOTE-ENN adopt a different strategy, combining oversampling with a subsequent cleanup step that removes noisy or overlapping samples \cite{10.1145/1007730.1007735}. Other approaches have integrated oversampling with Gaussian Mixture Models (GMM) to better characterize minority-class density before synthesizing new data points \cite{chengmm2024}.
+
+\begin{table*}[!t]
+\caption{Existing model based on Recent Oversampling techniques for  IDS Studies}
+\label{tab:lit_review}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|p{2.3cm}|c|p{2.5cm}|p{1.8cm}|p{1.8cm}|p{4.2cm}|}
+\hline
+\textbf{Reference} & \textbf{Year} & \textbf{Method} & \textbf{Dataset} & \textbf{Model} & \textbf{Research Gap} \\
+\hline
+
+Kaur \textit{et al.} \cite{kaur2024harnessing} & 2024 &
+SMOTE Decision Boundary) &
+NSL-KDD &
+Decision Tree &
+Tested on Single dataset \\
+\hline
+
+ Zongwen Fan \textit{et al.\cite{electronics13101878}} &
+2024 &
+SMOTE, ADASYN, GMM &
+UNSW-NB15 &
+Convolution Neural Network &
+No detail study about region categorization. \\
+\hline
+
+Shanmugam \textit{et al.\cite{electronics14010069}} &
+2026 &
+SMOTE, ADASYN, Hybrid &
+UNSW-NB15, TON-IoT &
+Machine Learning /Deep Learning &
+Analysis not perfromed for No Safe/Danger/Noise region \\
+\hline
+
+Huy Minh Dinh \textit{et al.\cite{dinh_zong_chow_2026}}  &
+2026 &
+SMOTE, ADASYN, VAE-based generative &
+UNSW-NB15, TON-IoT &
+ML/Deep Learning (comparative)&
+Error analysis missing on the regional wise \\
+\hline
+
+
+\end{tabular}
+\end{table*}
+
+Several studies have evaluated these balancing methods against various classifiers. Eid et al. compared six algorithms, including Random Forest, Decision Tree, K-nearest neighbor (KNN), SVM, Logistic Regression, and Naïve Bayes, on the WUSTL-IIOT-2021 dataset. They concluded that data normalization combined with SMOTE-based balancing improved classification results \cite{eid2024comparative}. Other research has integrated oversampling with deep learning models, such as GRUs, to further enhance detection on imbalanced datasets \cite{ullah2024ids, yan2018gru}.
+
+However, most of this prior work evaluates performance solely in aggregate, employing metrics like accuracy, precision, recall, and F1-score. These aggregate measures provide limited insight into the specific shortcomings of a model. Minority-class samples are not uniformly easy or difficult to classify: some are clearly separated from the majority class, some reside precisely on the decision boundary, and others are so intermixed with majority samples that they behave more like outliers. A method can appear effective on paper while exhibiting highly disparate performance across these three distinct cases.
+
+This paper addresses this gap. Instead of relying solely on overall metrics, we categorize minority samples into Safe, Danger, and Noise regions and evaluate the performance of five oversampling techniques within each region, across three IDS datasets, to gain a clearer understanding of where these methods 
+provide actual benefit.
+
+
+
+ 
+% ----------------------------------------------------------------------
+\section{Methodology}
+
+This study investigates how oversampling techniques influence classification performance across different structural regions of minority samples in intrusion detection datasets. Figure 1 provides the overall structure of the proposed methodology . 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{c2.PNG}
+\caption{Proposed methodology pipeline}
+\label{fig:placeholder}
+\end{figure}
+
+\subsection{Datasets}
+
+Three benchmark intrusion detection datasets are used in this study: CIC-IDS2017\cite{sharafaldin2018toward}, UNSW-NB15\cite{moustafa2015unsw}, and WUSTL-IIOT-2021\cite{yftq-n229-21}, whose characteristics are summarized in Table 2. The problem is formulated as binary classification, where benign traffic is treated as the majority class and attack traffic as the minority class.The data is divided into training and testing sets using an 80/20 stratified split to preserve class distribution.
+\begin{table}[!htbp]
+\centering
+\caption{Characteristics of the three benchmark intrusion detection
+datasets. All datasets are sampled to 200{,}000 instances.}
+\label{tab:dataset_characteristics}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Dataset} 
+  & \textbf{Total} 
+  & \textbf{Minority} 
+  & \textbf{Majority} 
+  & \textbf{Ratio} 
+  & \textbf{Feats.} \\
+\midrule
+WUSTL-IIOT-2021 & 200{,}000 & 14{,}579 & 185{,}421 & 12.72:1 & 43 \\
+UNSW-NB15       & 200{,}000 & 25{,}297 & 174{,}703 &  6.91:1 & 39 \\
+CIC-IDS2017     & 200{,}000 & 41{,}599 & 158{,}401 &  3.81:1 & 68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+ 
+
+
+\subsection{Minority Region Identification}
+
+To analyze the structural properties of minority samples, each minority instance is categorized into one of three regions: Safe, Danger, or Noise\cite{napierala2016types}. This categorization is based on the distribution of majority and minority samples in the local neighborhood of each instance.
+
+A KNN approach is used to identify these regions. For each minority sample, the k nearest neighbors are retrieved from the full training dataset. The number of majority-class neighbors among these k neighbors determines the region type:
+\begin{itemize}
+    \item \textbf{Safe region:} all $k$ nearest neighbors are from the minority class, with no majority influence.
+    \item \textbf{Danger region:} neighbors include both minority and majority instances, indicating a mixed boundary zone.
+    \item \textbf{Noise region:} all $k$ neighbors belong to the majority class, making the sample a likely outlier.
+\end{itemize}
+In this study, the primary value of (k=5) is used for region identification. Additionally, sensitivity analysis is performed using multiple values of (k) to verify the robustness of the region definitions.
+
+\subsection{Oversampling Techniques}
+In this paper, we used different oversampling and under-sampling
+techniques to study the class distribution. All the sampling
+techniques are applied only on the training set to avoid data /
+information leakage. Methods like SMOTE \cite{chawla2002smote}, ADASYN\cite{he2008adasyn}, hybrid techniques like Borderline-SMOTE\cite{chen2023new}, SMOTE-ENN   \cite{10.1145/1007730.1007735} and SMOTE-Tomek \cite{10.1145/1007730.1007735} were also used to check the performance.
+
+\subsection{Classification Models}
+
+Three widely used machine learning classifiers are employed to evaluate the effectiveness of the oversampling techniques namely Random Forest, XGBoost and Logistic Regression. These models represent different types of learning approaches, including ensemble tree-based models and linear classification methods.
+
+\subsection{Performance Evaluation and Statistical Analysis}
+
+To evaluate model performance of the model we use Recall, F1-score, MCC and Region Error Rate as shown in equation 1,2, 3 and 4.The model is further tested with the Friedman test and Wilcoxon Signed rank test, with Bonferroni correction, to check the statistical significance of the model.~\cite{demvsar2006statistical}.
+
+\begin{equation}
+\text{Recall} = \frac{T_P}{T_P + F_N}
+\end{equation}
+
+\begin{equation}
+\text{F1-Score} = \frac{2 \times \text{P} \times \text{R}}{\text{Precision} + \text{Recall}}
+\end{equation}
+
+
+\begin{equation}
+\text{MCC}=
+\frac{T_P\times T_N-F_P\times F_N}
+{\sqrt{(T_p+F_p)(T_p+F_N)(T_N+F_P)(T_N+F_N)}}
+\end{equation}
+
+\begin{equation}
+\text{Region Error Rate}=
+\frac{\text{Misclassified Samples}}
+{\text{Total Samples in Region}}\times100\%
+\end{equation}
+\FloatBarrier
+Here, MCC (Matthews Correlation
+Coefficient) ranges from $-1$ to $+1$, with $+1$ indicating perfect
+prediction and $0$ indicating performance no better than random
+guessing; it is used here because it remains reliable even when the
+two classes are of very different sizes, unlike accuracy.
+\begin{table}[h]
+\centering
+\caption{Notation used in this paper}
+\label{tab:nomenclature}
+\begin{tabular}{@{}p{1.2cm}p{5.5cm}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$T_P$ & True Positives \\[2pt]
+$T_N$ & True Negatives \\[2pt]
+$F_P$ & False Positives \\[2pt]
+$F_N$ & False Negatives \\[2pt]
+$P$ & Precision \\[2pt]
+$R$ & Recall \\[2pt]
+$k$ & Number of nearest neighbors used for region identification \\[2pt]
+MCC & Matthews Correlation Coefficient \\[2pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------
+
+% ----------------------------------------------------------------------
+\section{Result and Discussion}
+This section presents the experimental results and analyzes the impact of oversampling techniques across different minority regions. The analysis focuses not only on overall classification performance but also on region-specific error behavior.
+
+\subsection{Region Distribution of Minority Samples}
+
+The distribution of minority samples across Safe, Danger, and Noise regions is shown in Fig.2. Across all three datasets, the majority of minority samples belong to the Safe region (Table 4). On WUSTL-IIOT-2021 and CIC-IDS2017, more than 98\% of minority samples fall within the Safe region (99.67\% and 98.81\% respectively), while UNSW-NB15 shows a notably higher Danger-region proportion of 10.92\%, reflecting its greater class overlap (average overlap score 0.76 vs 0.46 for WUSTL-IIOT-2021). The Noise region remains very small across all datasets, ranging from 0.05\% to 0.18\%.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.90\columnwidth]{figures/02_region_distribution.png}
+    \caption{Minority sample region distribution at $k{=}5$. Safe-region samples dominate all three datasets (88.9\%--99.7\%), with UNSW-NB15 showing the highest Danger-region proportion (10.92\%).}
+    \label{fig:region_dist}
+\end{figure}
+
+Although Safe-region samples dominate the dataset, they generally produce very low classification errors. In contrast, most misclassification occurs in the Danger and Noise regions, indicating that these regions are more difficult for classifiers to learn.
+\begin{table}[!htbp]
+\centering
+\caption{Distribution of minority samples across Safe, Danger, and Noise regions at $k=5$. Safe-region samples dominate all three datasets, while Danger and Noise regions contain only a small fraction of instances.}
+\label{tab:region_distribution}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Dataset} & \textbf{Safe (\%)} & \textbf{Danger (\%)} & \textbf{Noise (\%)} \\
+\midrule
+WUSTL-IIOT-2021 & 99.67 & 0.27 & 0.05 \\
+UNSW-NB15       & 88.90 & 10.92 & 0.18 \\
+CIC-IDS2017     & 98.81 &  1.14 & 0.05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sensitivity of Region Identification}
+To validate the stability of the region definition, a sensitivity analysis is conducted using different neighborhood sizes ($k \in \{5, 10, 15\}$) as shown in Table 5. The Safe-region proportion remains stable across all values of $k$: on WUSTL-IIOT-2021 it decreases only from 99.67\% to 99.28\%, and on CIC-IDS2017 from 98.81\% to 97.33\%. The largest variation is observed on UNSW-NB15, where the Safe proportion decreases from 88.90\% to 84.42\% as $k$ increases from 5 to 15, with a corresponding increase in the Danger proportion from 10.92\% to 15.57\%. Despite this variation, the relative ordering and dominance of the Safe region remain consistent across all datasets and values of $k$, confirming that the region identification method is robust and does not depend heavily on the choice of neighbourhood size.
+\begin{table}[!htbp]
+\centering
+\caption{Sensitivity of minority region distribution to neighbourhood size $k$. Safe-region proportions remain stable across $k\in\{5,10,15\}$.}
+\label{tab:k_sensitivity}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{llccc}
+\toprule
+\textbf{Dataset} & \textbf{Region} & $k=5$ & $k=10$ & $k=15$ \\
+\midrule
+\multirow{3}{*}{WUSTL-IIOT-2021}
+& Safe   & 99.67 & 99.52 & 99.28 \\
+& Danger & 0.27  & 0.43  & 0.69  \\
+& Noise  & 0.05  & 0.05  & 0.03  \\
+\midrule
+\multirow{3}{*}{UNSW-NB15}
+& Safe   & 88.90 & 86.21 & 84.42 \\
+& Danger & 10.92 & 13.77 & 15.57 \\
+& Noise  & 0.18  & 0.02  & 0.01  \\
+\midrule
+\multirow{3}{*}{CIC-IDS2017}
+& Safe   & 98.81 & 97.99 & 97.33 \\
+& Danger & 1.14  & 1.99  & 2.65  \\
+& Noise  & 0.05  & 0.02  & 0.02  \\
+\bottomrule
+\end{tabular}
+\end{table}
+ 
+\subsection{Region-Based Error Analysis}
+Fig. 3 presents the region wise error rates for different oversampling techniques across the three datasets. The results show that classification errors are concentrated primarily in the Danger and Noise regions. Safe-region samples consistently exhibit very low error rates across all models and resampling techniques, remaining below 1\% in almost all configurations. Without resampling, Danger-region errors reach 60.00\% on WUSTL-IIOT-2021, 17.09\% on UNSW-NB15, and 8.85\% on CIC-IDS2017, while Noise-region errors reach 46.30\% and 30.56\% on UNSW-NB15 and CIC-IDS2017 respectively, confirming that these regions represent the primary source of misclassification in imbalanced intrusion detection datasets. \par
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\linewidth]{03_region_error_heatmap.png}
+    \caption{Region-wise error heatmap (error rate \% averaged across three classifiers). Dark red indicates high misclassification; dark green indicates near-zero error. Danger and Noise regions consistently show higher errors than Safe regions across all techniques and datasets.}
+    \label{fig:error_heatmap}
+\end{figure*}
+
+Oversampling strategies decrease the Danger-region errors irrespective of the data sets used. The Borderline-SMOTE and ADASYN techniques obtain the minimum Danger-region errors for WUSTL-IIOT-2021 (6.67\%) and CIC-IDS2017 (0.00\% and 0.29\%), respectively. On the other hand, the SMOTE-ENN technique yields the least Danger-region error on UNSW-NB15, where the errors were reduced from 17.09\% to 0.49\%. These results confirm the effectiveness of oversampling at the class boundaries, similar to previous findings \cite{eid2024comparative,10.1145/1007730.1007735}
+
+
+\begin{table*}[!htbp]
+\centering
+\caption{Classification performance and region-specific error rates averaged across three classifiers}
+\label{tab:full_results}
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{6pt}
+\small
+\begin{tabular}{llccccccc}
+\toprule
+\multirow{2}{*}{\textbf{Dataset}} 
+  & \multirow{2}{*}{\textbf{Technique}} 
+  & \multirow{2}{*}{\makecell{\textbf{F1}\\(\%)}} 
+  & \multirow{2}{*}{\makecell{\textbf{Recall}\\(\%)}}
+  & \multirow{2}{*}{\textbf{MCC}} 
+  & \multicolumn{3}{c}{\textbf{Region Error Rate (\%)} $\downarrow$} \\
+\cmidrule(lr){6-8}
+ & & & & & {\textbf{Safe}} & {\textbf{Danger}} & {\textbf{Noise}} \\
+\midrule
+\multirow{6}{*}{WUSTL-IIOT-2021}
+  & No Resampling    & 98.88 & 99.70 & 0.9880 & 0.19          & 60.00         & \textbf{0.00} \\
+  & SMOTE            & 99.04 & 99.76 & 0.9897 & 0.18          & 33.33         & \textbf{0.00} \\
+  & Borderline-SMOTE & 98.14 & 99.65 & 0.9803 & 0.34          & \textbf{6.67} & \textbf{0.00} \\
+  & ADASYN           & 98.03 & 99.60 & 0.9791 & 0.39          & \textbf{6.67} & \textbf{0.00} \\
+  & SMOTE-Tomek      & 99.08 & 99.76 & 0.9902 & 0.18          & 33.33         & \textbf{0.00} \\
+  & SMOTE-ENN        & 99.08 & 99.77 & 0.9902 & \textbf{0.17} & 33.33         & \textbf{0.00} \\
+\midrule
+\multirow{6}{*}{UNSW-NB15}
+  & No Resampling    & 96.42 & 97.90 & 0.9593 & 0.10          & 17.09         & 46.30 \\
+  & SMOTE            & 96.08 & 99.02 & 0.9555 & 0.05          &  7.91         & 22.22 \\
+  & Borderline-SMOTE & 95.75 & 99.42 & 0.9519 & 0.10          &  4.20         & 11.11 \\
+  & ADASYN           & 95.75 & 99.45 & 0.9519 & 0.07          &  4.01         & 12.96 \\
+  & SMOTE-Tomek      & 96.12 & 99.10 & 0.9561 & \textbf{0.03} &  7.54         & 16.67 \\
+  & SMOTE-ENN        & 95.55 & 99.90 & 0.9499 & 0.04          &  \textbf{0.49}& \textbf{1.85} \\
+\midrule
+\multirow{6}{*}{CIC-IDS2017}
+  & No Resampling    & 96.41 & 99.44 & 0.9556 & 0.40          &  8.85         & 30.56 \\
+  & SMOTE            & 96.96 & 99.50 & 0.9623 & 0.38          &  7.08         & 19.44 \\
+  & Borderline-SMOTE & 95.62 & 99.09 & 0.9457 & 0.91          &  \textbf{0.29}& 5.56  \\
+  & ADASYN           & 93.62 & 99.23 & 0.9222 & 0.77          &  \textbf{0.00}& 8.33  \\
+  & SMOTE-Tomek      & 96.91 & 99.49 & 0.9617 & 0.39          &  7.08         & 19.44 \\
+  & SMOTE-ENN        & 96.84 & 99.50 & 0.9608 & \textbf{0.38} &  7.67         & \textbf{5.56} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\begin{table}[H]
+\centering
+\caption{Statistical significance of technique differences using the
+Friedman test and pairwise Wilcoxon signed-rank tests . Threshold: $p < 0.05$.}
+\label{tab:statistical_tests}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Dataset} & \textbf{Friedman $p$} & \textbf{Significant} \\
+\midrule
+WUSTL-IIOT-2021 & 0.073 & No  \\
+UNSW-NB15       & 0.028 & Yes \\
+CIC-IDS2017     & 0.030 & Yes \\
+\bottomrule
+\\[0.7mm]
+\end{tabular}
+\smallskip
+\begin{minipage}{\columnwidth}
+\footnotesize
+%\textit{Note:} Significance refers to the Friedman test only.
+%No individual pairwise Wilcoxon comparison reached significance
+%after Bonferroni correction ($n{=}3$ classifiers).
+%Results should be interpreted as indicative rather than conclusive.
+\end{minipage}
+\end{table}
+
+\subsection{Danger Region Improvement}
+The improvement in Danger-region error rates is further illustrated in Fig. 4, which compares baseline performance with the best-performing resampling technique for each dataset. On WUSTL-IIOT-2021, ADASYN and Borderline-SMOTE reduce Danger-region error from 60.00\% (No Resampling) to 6.67\%, a reduction of 53.33 percentage points. On UNSW-NB15, SMOTE-ENN achieves the most dramatic improvement, reducing Danger-region error from 17.09\% to 0.49\%. On CIC-IDS2017, ADASYN eliminates Danger-region errors entirely (0.00\%), with Borderline-SMOTE achieving 0.29\%. Across all classifiers, the application of oversampling consistently reduces Danger-region errors, confirming that resampling helps classifiers learn more accurate decision boundaries between minority and majority classes.
+\begin{figure*}[!ht]
+  \centering
+  \includegraphics[width=0.90\linewidth]{04_danger_improvement.png}
+    \caption{Danger-region error rate comparing No Resampling (grey) versus best-performing technique (blue) per classifier and dataset. }
+    \label{fig:danger_improve}
+\end{figure*}
+
+\subsection{Persistence of Noise Region Errors}
+Despite improvements in the Danger region, the Noise region shows dataset-dependent behaviour across oversampling techniques (Fig. 5). On WUSTL-IIOT-2021, Noise-region errors are zero across all techniques, reflecting its near-absent Noise population (0.05\%). On UNSW-NB15, SMOTE-ENN reduces Noise-region error dramatically from 46.30\% to 1.85\%, demonstrating that noise-aware hybrid techniques can address isolated minority samples when sufficient Noise-region instances are present in the dataset. However, on CIC-IDS2017, Noise-region errors remain above 19\% for SMOTE and SMOTE-Tomek, confirming that for this dataset oversampling methods are less effective for isolated minority samples surrounded by majority-class instances. This variation across datasets suggests that Noise-region difficulty is not a universal property but depends on the local data structure and the proportion of Noise-region samples.
+\begin{figure*}[!ht]
+    \centering
+    \includegraphics[width=\textwidth]{05_noise_persistence.png}
+    \caption{Noise-region error rate across oversampling techniques and datasets.}
+    \label{fig:noise_persist}
+\end{figure*}
+
+\subsection{Ablation Study}
+The effect of different regions can be analyzed through ablation analysis, where the models are trained on Safe-only, Safe+Danger, and Danger-only data (Table 8). The majority of the time, Safe+Danger training is either comparable to Safe-only training or provides only a slight improvement compared to Safe-only training, implying that the samples from Danger regions provide important boundary information. On the other hand, Danger-only training degrades the model performance significantly, where Random Forest trained on CIC-IDS2017 dataset shows a significant drop from F1-score of 99.83\% in Safe+Danger training to F1-score of 32.70\% in Danger-only training. The only exception is logistic regression, in which Safe-only training outperforms Safe+Danger in certain cases.
+
+\begin{table}[H]
+\centering
+\caption{Ablation study: F1-score (\%) when training on different minority region subsets. Results show that training with Danger-only samples causes a severe performance drop, confirming that region structure directly drives classification difficulty.}
+\label{tab:ablation}
+\label{tab:ablation}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\scriptsize
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Classifier} & \textbf{Full} & \textbf{Safe} & \textbf{S+D} & \textbf{Danger} \\
+\midrule
+\multirow{3}{*}{WUSTL}
+  & RF  & 99.95 & 99.91 & 99.95 & 87.76 \\
+  & XGB & 99.95 & 99.93 & 99.97 & 88.08 \\
+  & LR  & 96.84 & 97.81 & 96.79 & 87.09 \\
+\midrule
+\multirow{3}{*}{UNSW}
+  & RF  & 97.02 & 95.59 & 96.89 & 96.56 \\
+  & XGB & 96.95 & 95.74 & 96.99 & 96.53 \\
+  & LR  & 95.30 & 94.83 & 95.30 & 95.02 \\
+\midrule
+\multirow{3}{*}{CIC}
+  & RF  & 99.83 & 99.59 & 99.86 & \textbf{32.70} \\
+  & XGB & 99.90 & 99.80 & 99.89 & 85.75 \\
+  & LR  & 89.61 & 90.81 & 89.65 & 80.51 \\
+\bottomrule
+%\\[1mm]
+%\multicolumn{6}{@{}p{0.95\columnwidth}@{}}{%
+%\scriptsize S+D = Safe+Danger. RF = Random Forest,
+%XGB = XGBoost, LR = Logistic Regression.
+%CIC RF Danger-only (32.70\%) confirms boundary
+%samples alone are insufficient.}\\
+\end{tabular}
+\end{table}
+ 
+\subsection{Synthetic Sample Placement}
+The distribution of synthetic samples generated using different oversampling methods is analyzed (Table 9). In this case, Borderline-SMOTE and ADASYN distribute most of their synthetic samples to Danger zones, contributing to their excellent performance in minimizing errors in the Danger zone, while SMOTE, SMOTE-Tomek, and SMOTE-ENN mostly produce synthetic samples in Safe zones. In all cases, very few numbers of synthetic samples have been produced in the Noise zones, explaining the insignificant performance of these oversampling methods in the Noise zones. Consequently, the results indicate that oversampling techniques work well in improving learning in boundary regions but not in isolated minority (Noise) samples. \par
+
+\begin{table}[H]
+\centering
+\caption{Synthetic sample placement (\%) by region.
+Borderline-SMOTE and ADASYN target Danger regions;
+almost no samples reach Noise regions.}
+\label{tab:synthetic_placement}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\scriptsize
+\adjustbox{max width=\columnwidth}{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\multirow{2}{*}{\textbf{Technique}}
+  & \multicolumn{3}{c}{\textbf{WUSTL}}
+  & \multicolumn{3}{c}{\textbf{UNSW}}
+  & \multicolumn{3}{c}{\textbf{CIC}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+ & S & D & N & S & D & N & S & D & N \\
+\midrule
+SMOTE            & 99.78 &  0.17 & 0.05 & 90.17 &  9.82 & 0.01 & 98.92 &  1.01 & 0.07 \\
+Borderline-SMOTE & 37.28 & 55.05 & 7.68 &  5.00 & 94.96 & 0.04 & 23.58 & 72.46 & 3.96 \\
+ADASYN           & 23.91 & 54.67 & 21.42 & 10.68 & 89.19 & 0.13 & 19.57 & 72.69 & 7.74 \\
+SMOTE-Tomek      & 99.79 &  0.17 & 0.04 & 90.20 &  9.79 & 0.01 & 98.95 &  0.98 & 0.07 \\
+SMOTE-ENN        & 99.83 &  0.15 & 0.02 & 90.35 &  9.65 & 0.00 & 99.14 &  0.85 & 0.01 \\
+\bottomrule
+\\[1mm]
+%\multicolumn{10}{@{}p{0.95\columnwidth}@{}}{%
+%\scriptsize S=Safe, D=Danger, N=Noise (\%).}\\
+\end{tabular}}
+\end{table}
+ 
+% ----------------------------------------------------------------------
+\section{Conclusion}
+This study presented a region-based empirical analysis of oversampling techniques for imbalanced intrusion detection datasets. Minority samples were categorized into Safe, Danger, and Noise regions using a K-nearest neighbor approach, and the behavior of several oversampling techniques was evaluated across three intrusion detection datasets: CIC-IDS2017, UNSW-NB15, and WUSTL-IIOT-2021. \par
+
+The experimental results showed that most classification errors occur in the Danger and Noise regions rather than in the Safe region. Oversampling techniques such as Borderline-SMOTE, ADASYN, and SMOTE-ENN consistently reduced Danger-region error rates across all three datasets, with the greatest improvement observed for SMOTE-ENN on UNSW-NB15, where Danger-region error dropped from 17.09\% to 0.49\% [1] [3]\cite{eid2024comparative}. Noise-region errors showed dataset-dependent behaviour: while SMOTE-ENN reduced Noise-region error dramatically on UNSW-NB15 (from 46.30\% to 1.85\%), errors remained above 19\% on CIC-IDS2017 for SMOTE and SMOTE-Tomek, while SMOTE-ENN reduced them to 5.56\%, indicating that traditional oversampling methods are less effective for isolated minority samples in datasets with high class overlap. \par
+
+These findings provide deeper insight into how oversampling techniques influence classification performance in intrusion detection systems. This study has several limitations. First, only binary classification was evaluated; region behavior may differ across fine-grained multi-class attack subtypes present in datasets such as CIC-IDS2017. Second, the KNN-based region definition is sensitive to feature scaling choices, though sensitivity analysis over $k \in \{5, 10, 15\}$ confirmed distributional stability in our experiments. Third, with only three classifiers, the statistical power of pairwise Wilcoxon tests is limited, and no individual pairwise comparison reached significance after Bonferroni correction. Future work may explore noise-aware learning strategies, region-adaptive resampling methods, and deep learning approaches to further improve detection performance for difficult minority samples.  \par 
+
+
+% ----------------------------------------------------------------------
+
+
+
+% ----------------------------------------------------------------------   % pushes references to bottom
+%\bibliographystyle{abbrv}
+\bibliographystyle{abbrv-doi}
+%\bibliographystyle{abbrv-doi-narrow}
+%\bibliographystyle{abbrv-doi-hyperref}
+%\bibliographystyle{abbrv-doi-hyperref-narrow}
+\bibliography{mybib}
+\end{document}
